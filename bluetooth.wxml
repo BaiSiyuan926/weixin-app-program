@@ -1,0 +1,26 @@
+<view class="bt-container">
+  <view class="bt-header">
+    <text class="bt-title">请选择大夏龙雀蓝牙模块</text>
+    <text class="bt-subtitle">通常名称为 DX-BT36 或 BT36</text>
+  </view>
+
+  <view class="bt-action">
+    <button type="primary" bindtap="startSearch" loading="{{isSearching}}">
+      {{isSearching ? '正在搜索周围设备...' : '搜索蓝牙设备'}}
+    </button>
+  </view>
+
+  <scroll-view scroll-y="true" class="device-list">
+    <view class="device-item" wx:for="{{devices}}" wx:key="deviceId" bindtap="connectDevice" data-id="{{item.deviceId}}" data-name="{{item.name || item.localName}}">
+      <view class="device-info">
+        <text class="device-name">{{item.name || item.localName || '未知设备'}}</text>
+        <text class="device-mac">{{item.deviceId}}</text>
+      </view>
+      <view class="connect-text">点击连接</view>
+    </view>
+    
+    <view class="empty-tip" wx:if="{{devices.length === 0 && !isSearching}}">
+      未找到设备，请确保模块已通电且靠近手机
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,67 @@
+.bt-container {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+  background-color: #f7f8fa;
+}
+.bt-header {
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+.bt-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+.bt-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #888;
+  margin-top: 10rpx;
+}
+.bt-action {
+  margin-bottom: 30rpx;
+}
+.device-list {
+  flex: 1;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 10rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.device-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  border-bottom: 1px solid #eee;
+}
+.device-item:last-child {
+  border-bottom: none;
+}
+.device-name {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+  display: block;
+}
+.device-mac {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 6rpx;
+}
+.connect-text {
+  font-size: 28rpx;
+  color: #07c160;
+  font-weight: bold;
+}
+.empty-tip {
+  text-align: center;
+  color: #aaa;
+  margin-top: 60rpx;
+  font-size: 28rpx;
+}

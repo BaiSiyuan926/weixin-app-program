@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="data-log" wx:if="{{whiteboardData && whiteboardData[0] !== 0}}">
+    <!-- 数据日志展示区 -->
+    <view class="log-grid">
+      <view class="log-header">波长(nm)</view>
+      <view class="log-header">白板基准</view>
+      <view class="log-header">物质检测</view>
+      <view class="log-header">R</view>
+
+      <block wx:for="{{[0,1,2,3,4,5]}}" wx:key="*this">
+        <view class="log-cell">{{wavelengths[item]}}</view>
+        <view class="log-cell">{{whiteboardData[item]}}</view>
+        <view class="log-cell">{{detectionData[item]}}</view>
+        <view class="log-cell" style="color: {{diffData[item] >= 0 ? '#07c160' : '#e64340'}}">{{diffData[item]}}</view>
+      </block>
+    </view>
+    
+    <button class="btn warning" bindtap="exportData" style="margin-top: 20px; border: none; width: 100%;">
+      <text style="margin-right: 6px;">📋</text> 一键复制数据
+    </button>
+  </view>
+  <view class="empty-state" wx:else>
+    暂无测试数据，请先返回主页进行测量
+  </view>
+</view>
